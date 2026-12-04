@@ -14,7 +14,7 @@ git init
 git add .
 git commit -m "TechFest Registration and Survey Portal"
 git branch -M main
-git remote add origin https://github.com/<your-username>/<repo-name>.git
+git remote add origin https://github.com/Dinesh1535/FSD-.git
 git push -u origin main
 ```
 Then open **Settings → Pages → Branch: `main` (`/root`) → Save** on GitHub.
