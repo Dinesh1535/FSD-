@@ -1,902 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="TechFest Registration and Feedback Portal - Full Stack Development Course Project">
-  <title>TechFest Registration and Feedback Portal | JNTUA CSE</title>
-  
-  <!-- CSS Stylesheets (Linked both root and css/ for universal compatibility) -->
-  <link rel="stylesheet" href="css/style.css">
+  <title>TechFest 2026 | Registration Form</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- Ambient background glow mesh -->
-  <div class="bg-mesh"></div>
+  <div class="bg-glow"></div>
 
-  <!-- Header Navigation -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="#" class="brand" data-goto-tab="tab-registration">
-        <div class="brand-icon">⚡</div>
-        <div class="brand-title">
-          TechFest <span>2026</span>
-          <span class="brand-badge">JNTUA CSE</span>
-        </div>
-      </a>
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <div class="badge">TechFest 2026</div>
+        <h1>Student Registration</h1>
+        <p>Register for events and share your feedback in the survey.</p>
+      </header>
 
-      <!-- Navigation Tabs -->
-      <nav class="nav-tabs" aria-label="Portal Navigation">
-        <button class="nav-tab-btn active" data-tab="tab-registration">
-          <span>📝</span> Registration Form
-        </button>
-        <button class="nav-tab-btn" data-tab="tab-survey">
-          <span>⭐</span> Feedback & Survey
-        </button>
-        <button class="nav-tab-btn" data-tab="tab-analytics">
-          <span>📊</span> Live Analytics
-        </button>
-        <button class="nav-tab-btn" data-tab="tab-ai">
-          <span>🤖</span> AI Analyzer
-        </button>
-        <button class="nav-tab-btn" data-tab="tab-curriculum">
-          <span>📚</span> Syllabus Guide
-        </button>
+      <nav class="nav-pills">
+        <a href="index.html" class="pill active">1. Registration Form</a>
+        <a href="survey.html" class="pill">2. Interactive Survey</a>
       </nav>
 
-      <!-- Nav Actions -->
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggleBtn" title="Toggle Theme" aria-label="Toggle Dark/Light Mode">☀️</button>
-        <a href="survey.html" class="btn-secondary btn-sm" style="text-decoration:none">Direct Survey ↗</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Section with Countdown Timer -->
-  <section class="hero container">
-    <div class="hero-tag">⚡ Jawaharlal Nehru Technological University Anantapur • Skill Enhancement Course</div>
-    <h1>TechFest Registration &amp; <span class="gradient-text">Feedback Portal</span></h1>
-    <p>A responsive, full-stack event registration, client-side validation, and interactive feedback analytics system.</p>
-
-    <!-- Countdown Timer -->
-    <div class="countdown-grid" id="countdownClock">
-      <div class="countdown-box">
-        <span class="countdown-num" id="countDays">26</span>
-        <span class="countdown-lbl">Days</span>
-      </div>
-      <div class="countdown-box">
-        <span class="countdown-num" id="countHours">14</span>
-        <span class="countdown-lbl">Hours</span>
-      </div>
-      <div class="countdown-box">
-        <span class="countdown-num" id="countMins">48</span>
-        <span class="countdown-lbl">Mins</span>
-      </div>
-      <div class="countdown-box">
-        <span class="countdown-num" id="countSecs">30</span>
-        <span class="countdown-lbl">Secs</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Portal Container -->
-  <main class="container">
-
-    <!-- =========================================================================
-         TAB 1: REGISTRATION FORM (Module 1 Lab Exercises 1 & 2)
-         ========================================================================= -->
-    <section id="tab-registration" class="tab-section active">
-      <div class="portal-grid">
-        <!-- Aside Showcase Info -->
-        <aside class="showcase-card">
-          <div class="showcase-header">
-            <h3>Event Tracks &amp; Guidelines</h3>
-            <p style="color:var(--text-muted);font-size:0.85rem">Join 1500+ student innovators from across India.</p>
-          </div>
-
-          <ul class="feature-list">
-            <li class="feature-item">
-              <div class="feature-icon">🧠</div>
-              <div class="feature-text">
-                <h4>AI &amp; ML Hackathon</h4>
-                <p>36-hour sprint: NLP, Computer Vision &amp; Generative AI tracks.</p>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">🌐</div>
-              <div class="feature-text">
-                <h4>Web3 &amp; Full-Stack Sprint</h4>
-                <p>Build responsive, high-performance web applications.</p>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">🤖</div>
-              <div class="feature-text">
-                <h4>Robotics &amp; IoT Arena</h4>
-                <p>Hardware hackathon featuring autonomous bot navigation.</p>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">🛡️</div>
-              <div class="feature-text">
-                <h4>Cyber Security CTF</h4>
-                <p>Penetration testing, cryptography, and network forensics.</p>
-              </div>
-            </li>
-          </ul>
-
-          <div class="syllabus-badge-box">
-            <h5><span>🎓</span> Curriculum Implementation</h5>
-            <p><strong>Module I (HTML5, CSS3, JS):</strong> Responsive grid, custom CSS variables, client-side regex checks, dynamic 5-level password strength meter, and JSON local storage.</p>
-          </div>
-
-          <div style="margin-top:1.2rem;display:flex;gap:0.5rem">
-            <button type="button" class="btn-secondary btn-sm" onclick="autoFillTestStudent()" style="width:100%">⚡ Autofill Test Student</button>
-          </div>
-        </aside>
-
-        <!-- Main Registration Form -->
-        <div class="form-card">
-          <div class="form-header">
-            <h2>Participant Registration</h2>
-            <p>Please enter your academic credentials to reserve your TechFest 2026 pass.</p>
-          </div>
-
-          <form id="techfestRegForm" novalidate>
-            <!-- Full Name -->
-            <div class="form-group">
-              <label for="regFullName">Full Name <span class="req">*</span></label>
-              <div class="input-wrap">
-                <span class="input-icon">👤</span>
-                <input type="text" id="regFullName" name="fullName" placeholder="e.g., Aarav Sharma" autocomplete="name" required>
-                <span class="status-icon success-icon">✓</span>
-                <span class="status-icon error-icon">✕</span>
-              </div>
-              <div class="error-msg" id="nameError"></div>
-            </div>
-
-            <!-- Email & Phone Row -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="regEmail">College / Personal Email <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">✉️</span>
-                  <input type="email" id="regEmail" name="email" placeholder="student@college.edu" autocomplete="email" required>
-                  <span class="status-icon success-icon">✓</span>
-                  <span class="status-icon error-icon">✕</span>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="regPhone">Mobile Number (10 digits) <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">📱</span>
-                  <input type="tel" id="regPhone" name="phone" placeholder="9848012345" maxlength="10" inputmode="numeric" required>
-                  <span class="status-icon success-icon">✓</span>
-                  <span class="status-icon error-icon">✕</span>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-            </div>
-
-            <!-- College & Roll Number -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="regCollege">Institution / College Name <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">🏛️</span>
-                  <input type="text" id="regCollege" name="college" placeholder="JNTUA College of Engineering" required>
-                  <span class="status-icon success-icon">✓</span>
-                  <span class="status-icon error-icon">✕</span>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="regRollNo">Student ID / Roll Number <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">🆔</span>
-                  <input type="text" id="regRollNo" name="rollNo" placeholder="23001A0501" required>
-                  <span class="status-icon success-icon">✓</span>
-                  <span class="status-icon error-icon">✕</span>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-            </div>
-
-            <!-- Department & Year -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="regDept">Department / Discipline <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">🎓</span>
-                  <select id="regDept" name="dept" required>
-                    <option value="">Select Department</option>
-                    <option value="Computer Science and Engineering">Computer Science &amp; Engineering (CSE)</option>
-                    <option value="Information Technology">Information Technology (IT)</option>
-                    <option value="Artificial Intelligence & Data Science">AI &amp; Data Science (AI&amp;DS)</option>
-                    <option value="Electronics & Communication">Electronics &amp; Communication (ECE)</option>
-                    <option value="Electrical & Electronics">Electrical &amp; Electronics (EEE)</option>
-                    <option value="Mechanical Engineering">Mechanical Engineering</option>
-                  </select>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="regYear">Year of Study <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <span class="input-icon">📅</span>
-                  <select id="regYear" name="year" required>
-                    <option value="">Select Year</option>
-                    <option value="I">1st Year (B.Tech)</option>
-                    <option value="II">2nd Year (B.Tech)</option>
-                    <option value="III">3rd Year (B.Tech)</option>
-                    <option value="IV">4th Year (B.Tech)</option>
-                    <option value="PG">Postgraduate (M.Tech/MCA)</option>
-                  </select>
-                </div>
-                <div class="error-msg"></div>
-              </div>
-            </div>
-
-            <!-- Event Track -->
-            <div class="form-group">
-              <label for="regEventTrack">Select Event Track <span class="req">*</span></label>
-              <div class="input-wrap">
-                <span class="input-icon">🏆</span>
-                <select id="regEventTrack" name="eventTrack" required>
-                  <option value="">-- Choose Your Track --</option>
-                  <option value="AI & Machine Learning Hackathon">AI &amp; Machine Learning Hackathon</option>
-                  <option value="Web3 & Full-Stack Sprint">Web3 &amp; Full-Stack Sprint</option>
-                  <option value="Robotics & IoT Arena">Robotics &amp; IoT Arena</option>
-                  <option value="Cyber Security Capture The Flag (CTF)">Cyber Security Capture The Flag (CTF)</option>
-                  <option value="Cloud & DevOps Challenge">Cloud &amp; DevOps Challenge</option>
-                  <option value="Technical Quiz & Code Debugging">Technical Quiz &amp; Code Debugging</option>
-                </select>
-              </div>
-              <div class="error-msg"></div>
-            </div>
-
-            <!-- Participation Mode & Accommodation -->
-            <div class="form-row">
-              <div class="form-group">
-                <label>Participation Mode</label>
-                <div class="radio-group">
-                  <label class="custom-option">
-                    <input type="radio" name="participationMode" value="Individual" checked>
-                    <span>Individual</span>
-                  </label>
-                  <label class="custom-option">
-                    <input type="radio" name="participationMode" value="Team Leader">
-                    <span>Team Leader</span>
-                  </label>
-                  <label class="custom-option">
-                    <input type="radio" name="participationMode" value="Team Member">
-                    <span>Team Member</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Hostel Accommodation Needed?</label>
-                <div class="radio-group">
-                  <label class="custom-option">
-                    <input type="radio" name="accommodation" value="No" checked>
-                    <span>No</span>
-                  </label>
-                  <label class="custom-option">
-                    <input type="radio" name="accommodation" value="Yes">
-                    <span>Yes (Hostel)</span>
-                  </label>
-                </div>
-              </div>
-            </div>
-
-            <!-- ID Card Upload Dropzone Simulation -->
-            <div class="form-group">
-              <label>College ID Card (Optional Verification Preview)</label>
-              <div class="file-dropzone" id="idCardDropzone">
-                <input type="file" id="regIdCard" accept="image/png, image/jpeg, application/pdf">
-                <div class="dropzone-content">
-                  <div class="dropzone-icon">📷</div>
-                  <div class="dropzone-text">Click or drag &amp; drop student ID card</div>
-                  <div class="dropzone-hint">PNG, JPG or PDF up to 2MB</div>
-                </div>
-              </div>
-              <div class="file-preview" id="filePreview">
-                <img id="previewImg" src="" alt="ID Preview">
-                <span class="file-preview-name" id="previewName"></span>
-              </div>
-            </div>
-
-            <!-- Password with Strength Meter -->
-            <div class="form-group">
-              <label for="regPassword">Portal Security Password <span class="req">*</span></label>
-              <div class="input-wrap">
-                <span class="input-icon">🔑</span>
-                <input type="password" id="regPassword" name="password" placeholder="Create a strong password" autocomplete="new-password" required>
-                <button type="button" class="toggle-pwd" aria-label="Toggle password visibility">👁️</button>
-              </div>
-
-              <!-- Password Strength Meter Component -->
-              <div class="pwd-meter-box">
-                <div class="meter-track">
-                  <div class="meter-fill" id="pwdMeterFill"></div>
-                </div>
-                <div class="meter-info">
-                  <span id="pwdMeterText">Enter a password</span>
-                  <span>Min 8 chars</span>
-                </div>
-                <!-- Criteria Pills -->
-                <div class="pwd-criteria-pills">
-                  <span class="criteria-pill" id="critLength"><span>✓</span> 8+ Chars</span>
-                  <span class="criteria-pill" id="critUpper"><span>✓</span> Uppercase</span>
-                  <span class="criteria-pill" id="critLower"><span>✓</span> Lowercase</span>
-                  <span class="criteria-pill" id="critNumber"><span>✓</span> Number</span>
-                  <span class="criteria-pill" id="critSpecial"><span>✓</span> Special Char</span>
-                </div>
-              </div>
-              <div class="error-msg"></div>
-            </div>
-
-            <!-- Confirm Password -->
-            <div class="form-group">
-              <label for="regConfirmPassword">Confirm Password <span class="req">*</span></label>
-              <div class="input-wrap">
-                <span class="input-icon">🔒</span>
-                <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Re-type your password" autocomplete="new-password" required>
-                <button type="button" class="toggle-pwd" aria-label="Toggle password visibility">👁️</button>
-              </div>
-              <div class="error-msg"></div>
-            </div>
-
-            <!-- Terms & Conditions -->
-            <div class="form-group">
-              <label class="custom-option" style="border:none;background:transparent;padding-left:0">
-                <input type="checkbox" id="regTerms" name="terms" required>
-                <span>I certify that the information provided is accurate and agree to abide by the TechFest 2026 Code of Conduct.</span>
-              </label>
-              <div class="error-msg"></div>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" class="btn-primary" id="btnSubmitRegistration">
-              <span>🎟️</span> Complete Registration &amp; Generate Digital Pass
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         TAB 2: FEEDBACK & SURVEY FORM (Module 1 Lab Exercise 3)
-         ========================================================================= -->
-    <section id="tab-survey" class="tab-section">
-      <div class="portal-grid">
-        <!-- Aside info & JSON Storage Preview -->
-        <aside class="showcase-card">
-          <div class="showcase-header">
-            <h3>Feedback &amp; Local JSON Storage</h3>
-            <p style="color:var(--text-muted);font-size:0.85rem">Stored in browser localStorage in real-time as structured JSON data.</p>
-          </div>
-
-          <div class="syllabus-badge-box" style="margin-bottom:1.5rem">
-            <h5><span>💾</span> JSON Local Storage Engine</h5>
-            <p>Responses persist locally. You can export the dataset as <code>.json</code> or import historical surveys.</p>
-          </div>
-
-          <div style="margin-bottom:1.2rem">
-            <h4 style="font-size:0.9rem;margin-bottom:0.5rem">Saved Responses: <span id="savedSurveyCount" style="color:var(--accent-cyan)">0</span></h4>
-            <pre style="background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:0.75rem;font-size:0.75rem;max-height:180px;overflow:auto" id="surveyJsonRawOutput">[]</pre>
-          </div>
-
-          <div style="display:flex;flex-direction:column;gap:0.5rem">
-            <button type="button" class="btn-secondary btn-sm" id="downloadSurveyJsonBtn">📥 Download JSON File</button>
-            <label class="btn-secondary btn-sm" style="text-align:center;cursor:pointer">
-              📤 Import JSON File
-              <input type="file" id="importSurveyJsonInput" accept=".json" style="display:none">
-            </label>
-            <button type="button" class="btn-secondary btn-sm btn-danger" id="clearSurveyDataBtn">🗑️ Clear Survey Storage</button>
-          </div>
-        </aside>
-
-        <!-- Main Survey Form -->
-        <div class="form-card">
-          <div class="form-header">
-            <h2>TechFest Experience Survey</h2>
-            <p id="surveyWelcomeNote" style="display:none;color:var(--accent-cyan);font-weight:600;margin-bottom:0.4rem"></p>
-            <p>Tell us about your experience to help us improve future technical symposiums.</p>
-          </div>
-
-          <form id="techfestSurveyForm" novalidate>
-            <!-- Participant Identifier -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="surveyEmail">Registered Email</label>
-                <div class="input-wrap">
-                  <span class="input-icon">✉️</span>
-                  <input type="email" id="surveyEmail" name="surveyEmail" placeholder="your.email@college.edu">
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="surveyEvent">Attended Event Track</label>
-                <div class="input-wrap">
-                  <span class="input-icon">🏆</span>
-                  <select id="surveyEvent" name="surveyEvent">
-                    <option value="">General Attendance</option>
-                    <option value="AI & Machine Learning Hackathon">AI &amp; Machine Learning Hackathon</option>
-                    <option value="Web3 & Full-Stack Sprint">Web3 &amp; Full-Stack Sprint</option>
-                    <option value="Robotics & IoT Arena">Robotics &amp; IoT Arena</option>
-                    <option value="Cyber Security Capture The Flag (CTF)">Cyber Security Capture The Flag (CTF)</option>
-                    <option value="Cloud & DevOps Challenge">Cloud &amp; DevOps Challenge</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <!-- How did you hear? (Radio) -->
-            <div class="form-group">
-              <label>How did you hear about TechFest 2026? <span class="req">*</span></label>
-              <div class="radio-group">
-                <label class="custom-option">
-                  <input type="radio" name="hearSource" value="Social Media">
-                  <span>Social Media (LinkedIn/X/Instagram)</span>
-                </label>
-                <label class="custom-option">
-                  <input type="radio" name="hearSource" value="Campus Posters">
-                  <span>Campus Posters &amp; Banners</span>
-                </label>
-                <label class="custom-option">
-                  <input type="radio" name="hearSource" value="Friends & Peers">
-                  <span>Friends &amp; Classmates</span>
-                </label>
-                <label class="custom-option">
-                  <input type="radio" name="hearSource" value="Faculty Recommendation">
-                  <span>Faculty / Department</span>
-                </label>
-              </div>
-              <div class="error-msg" id="sourceErrorMsg"></div>
-            </div>
-
-            <!-- Overall 5-Star Rating -->
-            <div class="form-group">
-              <label>Overall Event Satisfaction Rating <span class="req">*</span></label>
-              <div class="star-rating-container">
-                <div class="star-rating" id="mainStarRating">
-                  <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
-                  <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
-                  <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
-                  <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
-                  <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
-                </div>
-                <div class="rating-desc" id="ratingDescText">Select your rating</div>
-              </div>
-              <div class="error-msg" id="ratingErrorMsg"></div>
-            </div>
-
-            <!-- Aspect Breakdowns (Category Stars) -->
-            <div class="form-group">
-              <label>Rate Specific Categories</label>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.4rem">
-                <div>
-                  <span style="font-size:0.8rem;color:var(--text-muted)">Technical Workshops:</span>
-                  <div class="category-star-group star-rating" data-category="content" style="font-size:1.2rem">
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                  </div>
-                </div>
-                <div>
-                  <span style="font-size:0.8rem;color:var(--text-muted)">Venue &amp; Logistics:</span>
-                  <div class="category-star-group star-rating" data-category="logistics" style="font-size:1.2rem">
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                    <button type="button" class="star-btn cat-star">★</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Net Promoter Score (1 to 10 Scale) -->
-            <div class="form-group">
-              <label>How likely are you to recommend TechFest to your junior batch? (NPS 1-10)</label>
-              <div class="nps-scale" id="npsScaleContainer">
-                <button type="button" class="nps-btn" data-score="1">1</button>
-                <button type="button" class="nps-btn" data-score="2">2</button>
-                <button type="button" class="nps-btn" data-score="3">3</button>
-                <button type="button" class="nps-btn" data-score="4">4</button>
-                <button type="button" class="nps-btn" data-score="5">5</button>
-                <button type="button" class="nps-btn" data-score="6">6</button>
-                <button type="button" class="nps-btn" data-score="7">7</button>
-                <button type="button" class="nps-btn" data-score="8">8</button>
-                <button type="button" class="nps-btn" data-score="9">9</button>
-                <button type="button" class="nps-btn" data-score="10">10</button>
-              </div>
-              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-dim);margin-top:0.25rem">
-                <span>1 - Not Likely</span>
-                <span>10 - Extremely Likely</span>
-              </div>
-            </div>
-
-            <!-- Future Technical Interests (Checkboxes) -->
-            <div class="form-group">
-              <label>Which technical domains excite you most for next year?</label>
-              <div class="checkbox-group">
-                <label class="custom-option">
-                  <input type="checkbox" name="techInterests" value="AI and ML">
-                  <span>AI and Machine Learning</span>
-                </label>
-                <label class="custom-option">
-                  <input type="checkbox" name="techInterests" value="Web Development">
-                  <span>Full-Stack &amp; Web3</span>
-                </label>
-                <label class="custom-option">
-                  <input type="checkbox" name="techInterests" value="Robotics and IoT">
-                  <span>Robotics &amp; Edge IoT</span>
-                </label>
-                <label class="custom-option">
-                  <input type="checkbox" name="techInterests" value="Cyber Security">
-                  <span>Cyber Security &amp; CTF</span>
-                </label>
-                <label class="custom-option">
-                  <input type="checkbox" name="techInterests" value="Cloud Computing">
-                  <span>Cloud Native &amp; DevOps</span>
-                </label>
-              </div>
-            </div>
-
-            <!-- Comments & Realtime Sentiment Predictor -->
-            <div class="form-group">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
-                <label for="surveyComments" style="margin-bottom:0">Comments &amp; Suggestions</label>
-                <span id="commentCharCount" style="font-size:0.75rem;color:var(--text-dim)">0/400</span>
-              </div>
-              <textarea id="surveyComments" rows="3" maxlength="400" placeholder="What did you enjoy most? What can we improve next year?"></textarea>
-              
-              <!-- Realtime Sentiment Preview (Unit IV Lab 2 preview) -->
-              <div style="margin-top:0.4rem;display:flex;align-items:center;gap:0.5rem">
-                <span id="sentimentBadge" class="badge-pill badge-ai" style="display:none"></span>
-              </div>
-            </div>
-
-            <!-- Submit Survey Button -->
-            <button type="submit" class="btn-primary">
-              <span>🚀</span> Submit Survey &amp; Save Locally (JSON)
-            </button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         TAB 3: LIVE ANALYTICS DASHBOARD ("Form-to-Insight")
-         ========================================================================= -->
-    <section id="tab-analytics" class="tab-section">
-      <!-- KPI Metric Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-icon blue">👥</div>
-          <div class="stat-details">
-            <h4>Total Registrations</h4>
-            <div class="stat-val" id="kpiTotalReg">0</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon cyan">📝</div>
-          <div class="stat-details">
-            <h4>Feedbacks Collected</h4>
-            <div class="stat-val" id="kpiTotalFeed">0</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon amber">⭐</div>
-          <div class="stat-details">
-            <h4>Avg Satisfaction</h4>
-            <div class="stat-val" id="kpiAvgRating">0.0 ★</div>
-          </div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-icon emerald">📈</div>
-          <div class="stat-details">
-            <h4>Net Promoter Score</h4>
-            <div class="stat-val" id="kpiNps">N/A</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Charts Row -->
-      <div class="charts-grid">
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>Registrations by Event Track</h3>
-            <span style="font-size:0.75rem;color:var(--text-muted)">Live Canvas Bar Chart</span>
-          </div>
-          <div class="chart-canvas-box">
-            <canvas id="eventTrackChart"></canvas>
-          </div>
+      <form id="regForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" autocomplete="name">
+          <span class="error-msg"></span>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>Feedback Sentiment Distribution</h3>
-            <span style="font-size:0.75rem;color:var(--text-muted)">Live Donut Chart</span>
-          </div>
-          <div class="chart-canvas-box">
-            <canvas id="sentimentDonutChart"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Data Table Card -->
-      <div class="table-card">
-        <div class="table-toolbar">
-          <div class="table-search-box">
-            <input type="text" id="tableSearchInput" placeholder="🔍 Search participant by name, email, roll number, or college...">
-            <select id="tableTrackFilter" style="width:auto;min-width:180px">
-              <option value="ALL">All Event Tracks</option>
-              <option value="AI">AI &amp; Machine Learning</option>
-              <option value="Web">Web3 &amp; Full-Stack</option>
-              <option value="Robotics">Robotics &amp; IoT</option>
-              <option value="Cyber">Cyber Security</option>
-            </select>
-          </div>
-
-          <div class="table-actions">
-            <span class="badge-pill badge-web" id="tableRowCountBadge" style="align-self:center">0 records</span>
-            <button type="button" class="btn-secondary btn-sm" id="exportCsvBtn">📊 Export CSV</button>
-            <button type="button" class="btn-secondary btn-sm" id="seedDemoDataBtn" title="Load sample student records for demonstration">⚡ Populate Demo Data</button>
-          </div>
-        </div>
-
-        <div class="data-table-container">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Participant ID</th>
-                <th>Participant &amp; Email</th>
-                <th>Roll No</th>
-                <th>Department</th>
-                <th>Track</th>
-                <th>Registered At</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="regTableBody">
-              <!-- Populated dynamically via JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         TAB 4: AI ASSISTANT & SENTIMENT ANALYZER (Unit IV Preview)
-         ========================================================================= -->
-    <section id="tab-ai" class="tab-section">
-      <div class="portal-grid">
-        <div class="showcase-card">
-          <div class="showcase-header">
-            <h3>AI Form Analyzer &amp; Assistant</h3>
-            <p style="color:var(--text-muted);font-size:0.85rem">Directly satisfies Unit IV: Artificial Intelligence &amp; Advanced Algorithms.</p>
-          </div>
-
-          <ul class="feature-list">
-            <li class="feature-item">
-              <div class="feature-icon">🔍</div>
-              <div class="feature-text">
-                <h4>Sentiment Predictor (Unit IV Lab 2)</h4>
-                <p>Natural language sentiment classifier that rates comments on polarity scale.</p>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">🤖</div>
-              <div class="feature-text">
-                <h4>AI Chatbot Assistant (Unit IV Lab 4)</h4>
-                <p>Assists participants, suggests suitable event tracks, and auto-fills data.</p>
-              </div>
-            </li>
-            <li class="feature-item">
-              <div class="feature-icon">📈</div>
-              <div class="feature-text">
-                <h4>Linear Regression Pipeline (Unit IV Lab 3)</h4>
-                <p>Predicts engagement score from form variables (see <code>python_ai_analytics/</code>).</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="form-card">
-          <div class="form-header">
-            <h2>Interactive Sentiment Analyzer Playground</h2>
-            <p>Type any festival feedback or review sentence to evaluate the AI model's sentiment classification:</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="student@college.edu" autocomplete="email">
+            <span class="error-msg"></span>
           </div>
 
           <div class="form-group">
-            <label for="aiTestInput">Input Review / Feedback Sentence</label>
-            <textarea id="aiTestInput" rows="3" placeholder="e.g., 'The hackathon problem statements were brilliant and organizers were extremely helpful!'"></textarea>
-          </div>
-
-          <button type="button" class="btn-primary" id="aiTestBtn">
-            <span>🧠</span> Run Sentiment Prediction Model
-          </button>
-
-          <div id="aiTestResult"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         TAB 5: SYLLABUS & CURRICULUM ALIGNMENT GUIDE
-         ========================================================================= -->
-    <section id="tab-curriculum" class="tab-section">
-      <div class="form-card" style="max-width:100%">
-        <div class="form-header">
-          <h2>JNTUA Autonomous CSE - Full Stack Development (25D51107)</h2>
-          <p>Complete Lab Program Mapping &amp; Architecture Roadmap for "TechFest Registration and Feedback Portal"</p>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;margin-top:1.5rem">
-          <!-- Module 1 -->
-          <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.2rem">
-            <h4 style="color:var(--accent-cyan);margin-bottom:0.5rem">Module I: Web Foundations</h4>
-            <p style="font-size:0.85rem;color:var(--text-muted)">HTML5 semantic tags, CSS3 Grid/Flexbox, client-side validation, password strength meter, local JSON storage, GitHub Pages hosting.</p>
-            <div style="margin-top:0.8rem;font-size:0.8rem;color:var(--accent-emerald)"><strong>Status:</strong> 100% Implemented in this Portal!</div>
-          </div>
-
-          <!-- Module 2 -->
-          <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.2rem">
-            <h4 style="color:var(--accent-blue);margin-bottom:0.5rem">Module II: Node.js &amp; MongoDB</h4>
-            <p style="font-size:0.85rem;color:var(--text-muted)">Express.js REST APIs for registration &amp; feedback submission, MongoDB Mongoose schema models, CORS, input sanitization.</p>
-            <div style="margin-top:0.8rem;font-size:0.8rem;color:var(--accent-emerald)"><strong>Status:</strong> Implemented in <code>backend/server.js</code></div>
-          </div>
-
-          <!-- Module 3 -->
-          <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.2rem">
-            <h4 style="color:var(--accent-purple);margin-bottom:0.5rem">Module III: React / MERN CRUD</h4>
-            <p style="font-size:0.85rem;color:var(--text-muted)">Dynamic data fetching, state management, search/filter CRUD operations, Netlify/Render deployment guide.</p>
-            <div style="margin-top:0.8rem;font-size:0.8rem;color:var(--accent-emerald)"><strong>Status:</strong> Provided in project documentation</div>
-          </div>
-
-          <!-- Unit 4 -->
-          <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.2rem">
-            <h4 style="color:var(--accent-pink);margin-bottom:0.5rem">Unit IV: AI &amp; Advanced Algorithms</h4>
-            <p style="font-size:0.85rem;color:var(--text-muted)">BFS, DFS &amp; A* path traversal algorithms, Form Analyzer AI sentiment prediction, Linear regression model.</p>
-            <div style="margin-top:0.8rem;font-size:0.8rem;color:var(--accent-emerald)"><strong>Status:</strong> Implemented in <code>python_ai_analytics/</code></div>
-          </div>
-
-          <!-- Unit 5 -->
-          <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:1.2rem">
-            <h4 style="color:var(--accent-amber);margin-bottom:0.5rem">Unit V: Python Form-to-Insight</h4>
-            <p style="font-size:0.85rem;color:var(--text-muted)">Pandas data aggregation, Matplotlib/Seaborn visualizations, and interactive Streamlit analytics dashboard.</p>
-            <div style="margin-top:0.8rem;font-size:0.8rem;color:var(--accent-emerald)"><strong>Status:</strong> Implemented in <code>app_streamlit.py</code></div>
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" inputmode="numeric">
+            <span class="error-msg"></span>
           </div>
         </div>
-      </div>
-    </section>
 
+        <div class="form-row">
+          <div class="form-group">
+            <label for="college">College Name</label>
+            <input type="text" id="college" name="college" placeholder="e.g. JNTUA College">
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="event">Select Event</label>
+            <select id="event" name="event">
+              <option value="">-- Choose an event --</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Robotics">Robotics</option>
+              <option value="Games">Games (BGMI / Chess)</option>
+              <option value="Dancing">Dancing</option>
+              <option value="Coding Quiz">Coding Quiz</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password">
+            <button type="button" class="eye-btn" onclick="togglePwd('password', this)" aria-label="Toggle password">👁️</button>
+          </div>
+          <div class="meter-track">
+            <div class="meter-bar" id="strengthBar"></div>
+          </div>
+          <div class="meter-meta">
+            <span id="strengthText">Use 8+ chars with upper, lower, number &amp; symbol</span>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+            <button type="button" class="eye-btn" onclick="togglePwd('confirmPassword', this)" aria-label="Toggle password">👁️</button>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+
+        <button type="submit" class="btn-primary">Register &amp; Continue to Survey →</button>
+      </form>
+    </div>
   </main>
 
-  <!-- =========================================================================
-       DIGITAL TECHFEST EVENT PASS MODAL (With Dynamic QR Code)
-       ========================================================================= -->
-  <div id="digitalPassModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="passLogoTitle">
-    <div class="modal-content">
-      <button type="button" class="modal-close" id="closePassModalBtn" aria-label="Close Modal">✕</button>
-
-      <!-- Holographic Pass Card -->
-      <div class="event-pass-card" id="printablePassCard">
-        <div class="pass-hologram-strip"></div>
-        <div class="pass-header">
-          <div class="pass-logo">
-            <h3 id="passLogoTitle">⚡ TechFest 2026</h3>
-            <p>JNTUA Autonomous • Ananthapuramu</p>
-          </div>
-          <div class="pass-id-badge" id="passParticipantId">TF26-CSE-1024</div>
-        </div>
-
-        <div class="pass-body">
-          <div class="pass-details">
-            <div class="pass-field">
-              <div class="pass-field-label">Participant Name</div>
-              <div class="pass-field-val" id="passParticipantName">Student Name</div>
-            </div>
-            <div class="pass-field">
-              <div class="pass-field-label">Registered Event Track</div>
-              <div class="pass-field-val" id="passEventTrack" style="color:var(--accent-cyan)">AI &amp; ML Hackathon</div>
-            </div>
-            <div class="pass-field">
-              <div class="pass-field-label">College / Institution</div>
-              <div class="pass-field-val" id="passCollege" style="font-size:0.85rem">JNTUA College of Engineering</div>
-            </div>
-            <div class="pass-field">
-              <div class="pass-field-label">Roll No &amp; Dept</div>
-              <div class="pass-field-val" id="passRollDept" style="font-size:0.85rem">23001A0501 | CSE</div>
-            </div>
-            <div class="pass-field">
-              <div class="pass-field-label">Participation Mode</div>
-              <div class="pass-field-val" id="passMode" style="font-size:0.85rem">Individual</div>
-            </div>
-          </div>
-
-          <div class="pass-qr-box">
-            <canvas id="passQrCanvas" width="100" height="100"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <div class="pass-actions">
-        <button type="button" class="btn-primary" id="printPassBtn">
-          <span>🖨️</span> Print / Save Pass (PDF)
-        </button>
-        <button type="button" class="btn-secondary" id="passGoToSurveyBtn">
-          <span>⭐</span> Proceed to Feedback Survey
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       AI CHATBOT FLOATING DRAWER (Unit IV Lab 4)
-       ========================================================================= -->
-  <button id="aiAssistantFab" class="ai-fab" title="TechFest AI Assistant" aria-label="Open AI Assistant">🤖</button>
-
-  <div id="aiChatDrawer" class="ai-chat-drawer">
-    <div class="ai-header">
-      <h4><span>🤖</span> TechFest Assistant</h4>
-      <button type="button" class="close-btn" id="closeAiChat">✕</button>
-    </div>
-    <div class="ai-body" id="aiChatMessages">
-      <div class="chat-bubble bot">
-        Hello! I'm your TechFest Assistant. Ask me about event tracks, dates, rules, or click below to autofill a sample participant!
-      </div>
-    </div>
-    <div class="ai-quick-prompts">
-      <button type="button" class="quick-chip" data-action="autofill">⚡ Autofill Demo Student</button>
-      <button type="button" class="quick-chip" data-action="recommend">💡 Track Advisor</button>
-      <button type="button" class="quick-chip" data-action="schedule">📅 Dates &amp; Venue</button>
-    </div>
-    <div class="ai-input-bar">
-      <input type="text" id="aiMsgInput" placeholder="Ask a question...">
-      <button type="button" class="btn-primary btn-sm" id="sendAiMsgBtn">Send</button>
-    </div>
-  </div>
-
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-content">
-      <div>
-        <strong>TechFest Registration and Feedback Portal</strong> • Full Stack Development (25D51107)
-        <div style="font-size:0.75rem;margin-top:0.2rem">Department of Computer Science and Engineering, JNTUACEA</div>
-      </div>
-      <div class="footer-links">
-        <a href="#" data-goto-tab="tab-registration">Registration</a>
-        <a href="#" data-goto-tab="tab-survey">Survey Form</a>
-        <a href="#" data-goto-tab="tab-analytics">Analytics</a>
-        <a href="#" data-goto-tab="tab-curriculum">Curriculum</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Toast Notification Container -->
-  <div class="toast-container" id="toastContainer"></div>
-
-  <!-- JavaScript Modules (Loaded in dependency order) -->
-  <script src="js/validation.js"></script>
-  <script src="validation.js"></script>
-  <script src="js/survey.js"></script>
-  <script src="survey.js"></script>
-  <script src="js/analytics.js"></script>
-  <script src="js/ai-assistant.js"></script>
-  <script src="js/app.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>

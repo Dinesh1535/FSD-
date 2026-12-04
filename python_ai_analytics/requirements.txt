@@ -1,8 +1,0 @@
-# TechFest AI & Analytics Dependencies
-# JNTUA Autonomous CSE - Full Stack Development (Units IV & V)
-pandas>=1.5.0
-numpy>=1.22.0
-matplotlib>=3.6.0
-seaborn>=0.12.0
-streamlit>=1.25.0
-pymongo>=4.3.0

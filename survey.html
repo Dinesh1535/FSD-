@@ -1,240 +1,86 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechFest Survey &amp; Feedback Form | JNTUA CSE</title>
-  <link rel="stylesheet" href="css/style.css">
+  <title>TechFest 2026 | Interactive Survey</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="bg-mesh"></div>
+  <div class="bg-glow"></div>
 
-  <!-- Header -->
-  <header class="navbar">
-    <div class="container nav-container">
-      <a href="index.html" class="brand">
-        <div class="brand-icon">⚡</div>
-        <div class="brand-title">
-          TechFest <span>2026</span>
-          <span class="brand-badge">Survey Portal</span>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggleBtn" title="Toggle Theme">☀️</button>
-        <a href="index.html" class="btn-secondary btn-sm" style="text-decoration:none">← Back to Registration</a>
-      </div>
-    </div>
-  </header>
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <div class="badge">TechFest 2026</div>
+        <h1>Interactive Survey Form</h1>
+        <p id="welcomeUser">Your feedback is stored locally in JSON format.</p>
+      </header>
 
-  <main class="container" style="padding-top:2.5rem;padding-bottom:3rem">
-    <div class="portal-grid">
-      <!-- Aside Summary & Storage Info -->
-      <aside class="showcase-card">
-        <div class="showcase-header">
-          <h3>Local JSON Persistence</h3>
-          <p style="color:var(--text-muted);font-size:0.85rem">Module I Lab Exercise 3: Storing form data locally in JSON format.</p>
+      <nav class="nav-pills">
+        <a href="index.html" class="pill">1. Registration Form</a>
+        <a href="survey.html" class="pill active">2. Interactive Survey</a>
+      </nav>
+
+      <form id="surveyForm" novalidate>
+        <div class="form-group">
+          <label>How did you hear about TechFest?</label>
+          <div class="option-list">
+            <label class="option-chip"><input type="radio" name="source" value="Friends"> Friends</label>
+            <label class="option-chip"><input type="radio" name="source" value="Social Media"> Social Media</label>
+            <label class="option-chip"><input type="radio" name="source" value="College Poster"> College Poster</label>
+          </div>
+          <span class="error-msg" id="sourceError"></span>
         </div>
 
-        <div class="syllabus-badge-box" style="margin-bottom:1.5rem">
-          <h5><span>💾</span> JSON Storage Active</h5>
-          <p>Every response submitted is appended to the browser's <code>localStorage</code> array and can be downloaded as a standard JSON dataset.</p>
+        <div class="form-group">
+          <label>Topics you are interested in (pick any)</label>
+          <div class="option-list">
+            <label class="option-chip"><input type="checkbox" name="interests" value="AI & ML"> AI &amp; ML</label>
+            <label class="option-chip"><input type="checkbox" name="interests" value="Web Dev"> Web Dev</label>
+            <label class="option-chip"><input type="checkbox" name="interests" value="Robotics"> Robotics</label>
+            <label class="option-chip"><input type="checkbox" name="interests" value="Gaming"> Gaming</label>
+          </div>
         </div>
 
-        <div style="margin-bottom:1.2rem">
-          <h4 style="font-size:0.9rem;margin-bottom:0.5rem">Saved Responses: <span id="savedSurveyCount" style="color:var(--accent-cyan)">0</span></h4>
-          <pre style="background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:0.75rem;font-size:0.75rem;max-height:180px;overflow:auto" id="surveyJsonRawOutput">[]</pre>
+        <div class="form-group">
+          <label>Rate your experience</label>
+          <div class="stars" id="starContainer">
+            <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+            <span class="rating-label" id="ratingLabel">Select a rating</span>
+          </div>
+          <span class="error-msg" id="ratingError"></span>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:0.5rem">
-          <button type="button" class="btn-secondary btn-sm" id="downloadSurveyJsonBtn">📥 Download JSON File</button>
-          <label class="btn-secondary btn-sm" style="text-align:center;cursor:pointer">
-            📤 Import JSON File
-            <input type="file" id="importSurveyJsonInput" accept=".json" style="display:none">
-          </label>
-          <button type="button" class="btn-secondary btn-sm btn-danger" id="clearSurveyDataBtn">🗑️ Clear Survey Storage</button>
-        </div>
-      </aside>
-
-      <!-- Main Survey Form -->
-      <div class="form-card">
-        <div class="form-header">
-          <h2>Event Feedback &amp; Survey</h2>
-          <p id="surveyWelcomeNote" style="display:none;color:var(--accent-cyan);font-weight:600;margin-bottom:0.4rem"></p>
-          <p>Share your honest experience and suggestions for TechFest 2026.</p>
+        <div class="form-group">
+          <label for="comments">Comments &amp; Suggestions</label>
+          <textarea id="comments" rows="3" maxlength="300" placeholder="Share your thoughts..."></textarea>
         </div>
 
-        <form id="techfestSurveyForm" novalidate>
-          <!-- Email & Track -->
-          <div class="form-row">
-            <div class="form-group">
-              <label for="surveyEmail">Participant Email</label>
-              <div class="input-wrap">
-                <span class="input-icon">✉️</span>
-                <input type="email" id="surveyEmail" name="surveyEmail" placeholder="student@college.edu">
-              </div>
-            </div>
+        <button type="submit" class="btn-primary">Submit Survey</button>
+        <div id="surveyToast" class="toast" style="display: none;">✓ Survey saved locally as JSON!</div>
+      </form>
 
-            <div class="form-group">
-              <label for="surveyEvent">Event Attended</label>
-              <div class="input-wrap">
-                <span class="input-icon">🏆</span>
-                <select id="surveyEvent" name="surveyEvent">
-                  <option value="">General Attendance</option>
-                  <option value="AI & Machine Learning Hackathon">AI &amp; Machine Learning Hackathon</option>
-                  <option value="Web3 & Full-Stack Sprint">Web3 &amp; Full-Stack Sprint</option>
-                  <option value="Robotics & IoT Arena">Robotics &amp; IoT Arena</option>
-                  <option value="Cyber Security Capture The Flag (CTF)">Cyber Security Capture The Flag (CTF)</option>
-                  <option value="Cloud & DevOps Challenge">Cloud &amp; DevOps Challenge</option>
-                </select>
-              </div>
-            </div>
+      <section class="json-section">
+        <div class="json-header">
+          <h3>Stored JSON Responses (<span id="responseCount">0</span>)</h3>
+          <div class="json-actions">
+            <button type="button" class="btn-secondary" id="downloadJsonBtn">Download JSON</button>
+            <button type="button" class="btn-danger" id="clearJsonBtn">Clear</button>
           </div>
-
-          <!-- Referral Source -->
-          <div class="form-group">
-            <label>How did you hear about TechFest? <span class="req">*</span></label>
-            <div class="radio-group">
-              <label class="custom-option">
-                <input type="radio" name="hearSource" value="Friends & Peers">
-                <span>Friends &amp; Peers</span>
-              </label>
-              <label class="custom-option">
-                <input type="radio" name="hearSource" value="Social Media">
-                <span>Social Media</span>
-              </label>
-              <label class="custom-option">
-                <input type="radio" name="hearSource" value="Campus Posters">
-                <span>Campus Posters</span>
-              </label>
-              <label class="custom-option">
-                <input type="radio" name="hearSource" value="Faculty">
-                <span>Faculty Recommendation</span>
-              </label>
-            </div>
-            <div class="error-msg" id="sourceErrorMsg"></div>
-          </div>
-
-          <!-- Overall Star Rating -->
-          <div class="form-group">
-            <label>Rate Overall Experience <span class="req">*</span></label>
-            <div class="star-rating-container">
-              <div class="star-rating" id="mainStarRating">
-                <button type="button" class="star-btn" data-value="1">★</button>
-                <button type="button" class="star-btn" data-value="2">★</button>
-                <button type="button" class="star-btn" data-value="3">★</button>
-                <button type="button" class="star-btn" data-value="4">★</button>
-                <button type="button" class="star-btn" data-value="5">★</button>
-              </div>
-              <div class="rating-desc" id="ratingDescText">Select your rating</div>
-            </div>
-            <div class="error-msg" id="ratingErrorMsg"></div>
-          </div>
-
-          <!-- Category Ratings -->
-          <div class="form-group">
-            <label>Specific Ratings</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-top:0.4rem">
-              <div>
-                <span style="font-size:0.8rem;color:var(--text-muted)">Workshop Content:</span>
-                <div class="category-star-group star-rating" data-category="content" style="font-size:1.2rem">
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                </div>
-              </div>
-              <div>
-                <span style="font-size:0.8rem;color:var(--text-muted)">Logistics &amp; Venue:</span>
-                <div class="category-star-group star-rating" data-category="logistics" style="font-size:1.2rem">
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                  <button type="button" class="star-btn cat-star">★</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Net Promoter Score -->
-          <div class="form-group">
-            <label>Likelihood of recommending TechFest (1-10)</label>
-            <div class="nps-scale" id="npsScaleContainer">
-              <button type="button" class="nps-btn" data-score="1">1</button>
-              <button type="button" class="nps-btn" data-score="2">2</button>
-              <button type="button" class="nps-btn" data-score="3">3</button>
-              <button type="button" class="nps-btn" data-score="4">4</button>
-              <button type="button" class="nps-btn" data-score="5">5</button>
-              <button type="button" class="nps-btn" data-score="6">6</button>
-              <button type="button" class="nps-btn" data-score="7">7</button>
-              <button type="button" class="nps-btn" data-score="8">8</button>
-              <button type="button" class="nps-btn" data-score="9">9</button>
-              <button type="button" class="nps-btn" data-score="10">10</button>
-            </div>
-          </div>
-
-          <!-- Technical Interests -->
-          <div class="form-group">
-            <label>Domains that interest you:</label>
-            <div class="checkbox-group">
-              <label class="custom-option"><input type="checkbox" name="techInterests" value="AI and ML"><span>AI &amp; ML</span></label>
-              <label class="custom-option"><input type="checkbox" name="techInterests" value="Web Development"><span>Web Development</span></label>
-              <label class="custom-option"><input type="checkbox" name="techInterests" value="Robotics and IoT"><span>Robotics</span></label>
-              <label class="custom-option"><input type="checkbox" name="techInterests" value="Cyber Security"><span>Cyber Security</span></label>
-            </div>
-          </div>
-
-          <!-- Comments & Sentiment -->
-          <div class="form-group">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem">
-              <label for="surveyComments" style="margin-bottom:0">Feedback &amp; Suggestions</label>
-              <span id="commentCharCount" style="font-size:0.75rem;color:var(--text-dim)">0/400</span>
-            </div>
-            <textarea id="surveyComments" rows="3" maxlength="400" placeholder="Your thoughts on TechFest 2026..."></textarea>
-            <div style="margin-top:0.4rem">
-              <span id="sentimentBadge" class="badge-pill badge-ai" style="display:none"></span>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-primary">
-            <span>💾</span> Submit Survey &amp; Store Locally (JSON)
-          </button>
-        </form>
-      </div>
+        </div>
+        <pre id="jsonOutput">[]</pre>
+      </section>
     </div>
   </main>
 
-  <div class="toast-container" id="toastContainer"></div>
-
-  <!-- Scripts -->
-  <script src="js/validation.js"></script>
-  <script src="validation.js"></script>
-  <script src="js/survey.js"></script>
-  <script src="survey.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      if (typeof initSurveyEngine === 'function') initSurveyEngine();
-
-      const themeBtn = document.getElementById('themeToggleBtn');
-      const savedTheme = localStorage.getItem('techfest_theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-
-      if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          const current = document.documentElement.getAttribute('data-theme') || 'dark';
-          const next = current === 'dark' ? 'light' : 'dark';
-          document.documentElement.setAttribute('data-theme', next);
-          localStorage.setItem('techfest_theme', next);
-          themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
-        });
-      }
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 
 </html>
