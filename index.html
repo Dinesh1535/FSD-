@@ -4,67 +4,423 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechFest 2026 | Full Stack Development MERN Modules Hub</title>
-  <link rel="stylesheet" href="Module-1-Web-Foundations/style.css">
+  <title>TechFest 2026 | Unified 5-Module Full-Stack Portal</title>
+  <link rel="stylesheet" href="portal.css">
 </head>
 
 <body>
   <div class="bg-glow"></div>
 
-  <main class="container" style="max-width: 820px;">
-    <div class="card">
-      <header class="card-header">
-        <div class="badge">JNTUA 25D51107 • Full Stack Development Using MERN</div>
-        <h1>TechFest Registration &amp; Feedback Portal</h1>
-        <p>Organized module-wise across all 5 syllabus modules.</p>
-      </header>
-
-      <div style="display: grid; gap: 1rem;">
-        <div class="list-item">
-          <div>
-            <strong>Module 1 — Web Foundations (HTML, CSS, JS &amp; GitHub)</strong>
-            <p class="muted-text">Responsive Registration Form, Client-Side Validation, Password Strength &amp; Local JSON Survey.</p>
-          </div>
-          <div style="display: flex; gap: 0.5rem;">
-            <a href="Module-1-Web-Foundations/index.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Registration</a>
-            <a href="Module-1-Web-Foundations/survey.html" class="btn-secondary" style="text-decoration: none; padding: 0.5rem 0.9rem;">Survey</a>
-          </div>
-        </div>
-
-        <div class="list-item">
-          <div>
-            <strong>Module 2 — Node.js, Express, Angular &amp; MongoDB</strong>
-            <p class="muted-text">Angular Two-Way Binding, Express REST APIs, Contact Form, Feedback System, JWT &amp; CRUD Dashboard.</p>
-          </div>
-          <a href="Module-2-Node-Express-Angular-MongoDB/angular-portal.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Open Module 2</a>
-        </div>
-
-        <div class="list-item">
-          <div>
-            <strong>Module 3 — React Framework &amp; Full-Stack Integration</strong>
-            <p class="muted-text">React Hooks &amp; Context API, Dynamic Feedback Fetch, MERN CRUD, and MongoDB GridFS File Upload.</p>
-          </div>
-          <a href="Module-3-React-MERN-FullStack/index.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Open Module 3</a>
-        </div>
-
-        <div class="list-item">
-          <div>
-            <strong>Module 4 — AI &amp; Advanced Algorithms (Python)</strong>
-            <p class="muted-text">BFS, DFS, A* Search, AI Form Analyzer, Linear Regression, and AI Chatbot Auto-Fill Assistant.</p>
-          </div>
-          <span class="event-tag">Module-4-AI-and-Advanced-Algorithms/</span>
-        </div>
-
-        <div class="list-item">
-          <div>
-            <strong>Module 5 — Python Graphs, Data Analysis &amp; Visualization</strong>
-            <p class="muted-text">PyMongo Analysis, Graph Traversal Paths, Streamlit Dashboard &amp; Form-to-Insight Pipeline.</p>
-          </div>
-          <span class="event-tag">Module-5-Python-Data-Analysis-Visualization/</span>
+  <div class="container">
+    <!-- TOP HEADER -->
+    <header class="portal-header">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <h1>TechFest Registration &amp; Feedback Portal</h1>
+          <p>Unified Full-Stack MERN + AI + Analytics Project (Modules 1 to 5)</p>
         </div>
       </div>
-    </div>
-  </main>
+
+      <div class="header-status">
+        <span class="status-chip" id="dbStatusChip">Checking Backend / MongoDB...</span>
+        <span class="status-chip" id="jwtStatusChip">JWT: Guest</span>
+      </div>
+    </header>
+
+    <!-- STEP-BY-STEP MODULE STEPPER -->
+    <nav class="stepper" aria-label="Project Steps">
+      <button type="button" class="step-btn active" data-step="1" onclick="goToStep(1)">
+        <span class="step-num">Step 1 • Module 1</span>
+        <span class="step-title">Registration &amp; Survey</span>
+      </button>
+      <button type="button" class="step-btn" data-step="2" onclick="goToStep(2)">
+        <span class="step-num">Step 2 • Module 2</span>
+        <span class="step-title">Node, MongoDB &amp; JWT</span>
+      </button>
+      <button type="button" class="step-btn" data-step="3" onclick="goToStep(3)">
+        <span class="step-num">Step 3 • Module 3</span>
+        <span class="step-title">MERN CRUD &amp; GridFS</span>
+      </button>
+      <button type="button" class="step-btn" data-step="4" onclick="goToStep(4)">
+        <span class="step-num">Step 4 • Module 4</span>
+        <span class="step-title">AI &amp; Algorithms</span>
+      </button>
+      <button type="button" class="step-btn" data-step="5" onclick="goToStep(5)">
+        <span class="step-num">Step 5 • Module 5</span>
+        <span class="step-title">Analytics Dashboard</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================================
+         STEP 1: MODULE 1 — REGISTRATION FORM & INTERACTIVE SURVEY (LOCAL JSON)
+         ========================================================================= -->
+    <section id="step-1" class="step-panel active">
+      <div class="grid-2">
+        <!-- Registration Form -->
+        <div class="card">
+          <h2>1. Student Registration Form</h2>
+          <p class="card-sub">Client-side regex validation, 5-level password meter &amp; instant sync.</p>
+
+          <form id="regForm" novalidate>
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" placeholder="e.g. Aarav Sharma">
+              <span class="error-msg"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="rollNo">Roll Number</label>
+                <input type="text" id="rollNo" placeholder="e.g. 23001A0501">
+                <span class="error-msg"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" maxlength="10" placeholder="10-digit number">
+                <span class="error-msg"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="student@college.edu">
+                <span class="error-msg"></span>
+              </div>
+              <div class="form-group">
+                <label for="college">College Name</label>
+                <input type="text" id="college" placeholder="e.g. JNTUA College">
+                <span class="error-msg"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="event">Select Event</label>
+              <select id="event">
+                <option value="">-- Choose Event --</option>
+                <option value="Hackathon">Hackathon</option>
+                <option value="Robotics">Robotics</option>
+                <option value="Games">Games</option>
+                <option value="Dancing">Dancing</option>
+                <option value="Coding Quiz">Coding Quiz</option>
+              </select>
+              <span class="error-msg"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Strong password">
+                <div class="meter-track"><div class="meter-bar" id="strengthBar"></div></div>
+                <span class="hint-text" id="strengthText">8+ chars, upper, lower, digit &amp; symbol</span>
+                <span class="error-msg"></span>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Re-enter password">
+                <span class="error-msg"></span>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:0.6rem;">
+              <button type="submit" class="btn-primary" style="flex:1;">Register Student</button>
+              <button type="button" class="btn-secondary" onclick="autofillStudent()">⚡ Demo Fill</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Interactive Survey Form -->
+        <div class="card">
+          <h2>2. Interactive Survey (Local JSON)</h2>
+          <p class="card-sub">Collects ratings &amp; feedback into local JSON storage.</p>
+
+          <form id="surveyForm" novalidate>
+            <div class="form-group">
+              <label>How did you hear about TechFest?</label>
+              <div class="option-list">
+                <label class="option-chip"><input type="radio" name="source" value="Friends"> Friends</label>
+                <label class="option-chip"><input type="radio" name="source" value="Social Media"> Social Media</label>
+                <label class="option-chip"><input type="radio" name="source" value="College Poster"> Poster</label>
+              </div>
+              <span class="error-msg" id="sourceErr"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Rate Experience</label>
+              <div class="stars" id="starContainer">
+                <button type="button" class="star-btn" data-val="1">★</button>
+                <button type="button" class="star-btn" data-val="2">★</button>
+                <button type="button" class="star-btn" data-val="3">★</button>
+                <button type="button" class="star-btn" data-val="4">★</button>
+                <button type="button" class="star-btn" data-val="5">★</button>
+                <span class="hint-text" id="ratingLabel">Select rating</span>
+              </div>
+              <span class="error-msg" id="ratingErr"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="surveyComments">Comments</label>
+              <textarea id="surveyComments" rows="2" placeholder="Share your feedback..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">Save Survey (JSON)</button>
+          </form>
+
+          <div style="margin-top:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <strong style="font-size:0.85rem;">Saved JSON (<span id="surveyCount">0</span>)</strong>
+              <button type="button" class="btn-secondary" onclick="downloadSurveyJson()">Download JSON</button>
+            </div>
+            <pre id="surveyJsonPreview">[]</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span class="hint-text">Module 1: HTML5, CSS3, Client-Side Validation &amp; Local JSON</span>
+        <button type="button" class="btn-primary" onclick="goToStep(2)">Next: Step 2 (Node &amp; MongoDB) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 2: MODULE 2 — NODE.JS, EXPRESS, MONGODB, CONTACT & JWT
+         ========================================================================= -->
+    <section id="step-2" class="step-panel">
+      <div class="grid-2">
+        <!-- MongoDB Connection & JWT Auth -->
+        <div class="card">
+          <h2>Backend Connection &amp; JWT Auth</h2>
+          <p class="card-sub">Connects Frontend → Express REST API → MongoDB (with automatic local fallback).</p>
+
+          <div class="result-box" id="backendDiagBox">
+            <div><strong>API Endpoint:</strong> <code id="apiBaseText">http://localhost:5000/api</code></div>
+            <div><strong>Database Mode:</strong> <span id="dbModeText">Checking...</span></div>
+            <div><strong>Active JWT Token:</strong> <span id="jwtPreviewText">Not logged in</span></div>
+          </div>
+
+          <form id="jwtLoginForm" style="margin-top:1rem;">
+            <div class="form-group">
+              <label for="jwtEmail">Login Email (from Step 1)</label>
+              <input type="email" id="jwtEmail" placeholder="student@college.edu" required>
+            </div>
+            <div class="form-group">
+              <label for="jwtPassword">Password</label>
+              <input type="password" id="jwtPassword" placeholder="Enter password" required>
+            </div>
+            <div style="display:flex; gap:0.6rem;">
+              <button type="submit" class="btn-primary">Login &amp; Issue JWT</button>
+              <button type="button" class="btn-secondary" onclick="checkBackendHealth()">↻ Test Connection</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Contact Form (Express Route + MongoDB) -->
+        <div class="card">
+          <h2>Contact Form (Express + MongoDB)</h2>
+          <p class="card-sub">Submits inquiries via <code>POST /api/contacts</code>.</p>
+
+          <form id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" placeholder="you@college.edu" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" placeholder="Event / Pass Inquiry" required>
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="2" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+
+          <div id="contactListBox" class="result-box" style="max-height:130px; overflow:auto;">
+            No contact inquiries yet.
+          </div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn-secondary" onclick="goToStep(1)">← Back: Step 1</button>
+        <button type="button" class="btn-primary" onclick="goToStep(3)">Next: Step 3 (CRUD &amp; GridFS) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 3: MODULE 3 — MERN CRUD DASHBOARD & GRIDFS FILE UPLOAD
+         ========================================================================= -->
+    <section id="step-3" class="step-panel">
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h2>MERN CRUD Dashboard (Add, View, Update, Delete)</h2>
+        <p class="card-sub">All students registered in Step 1 appear here for live search, update, and deletion.</p>
+
+        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.8rem;">
+          <input type="text" id="crudSearch" placeholder="Search by name, roll no, or event..." style="flex:1; min-width:200px;">
+          <button type="button" class="btn-secondary" onclick="renderCrudTable()">↻ Refresh</button>
+        </div>
+
+        <!-- Inline Edit Box -->
+        <div id="editBox" class="result-box" style="display:none; border-color:var(--accent); margin-bottom:1rem;">
+          <strong>Edit Participant:</strong>
+          <div class="form-row" style="margin-top:0.5rem;">
+            <input type="text" id="editName" placeholder="Full Name">
+            <select id="editEvent">
+              <option value="Hackathon">Hackathon</option>
+              <option value="Robotics">Robotics</option>
+              <option value="Games">Games</option>
+              <option value="Dancing">Dancing</option>
+              <option value="Coding Quiz">Coding Quiz</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:0.5rem; margin-top:0.6rem;">
+            <button type="button" class="btn-primary" onclick="saveCrudEdit()">Save Update</button>
+            <button type="button" class="btn-secondary" onclick="cancelCrudEdit()">Cancel</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Email</th>
+                <th>College</th>
+                <th>Event</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crudTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- File Upload to MongoDB GridFS -->
+      <div class="card">
+        <h2>Document / ID Card Upload (MongoDB GridFS)</h2>
+        <p class="card-sub">Upload student ID cards or project documents to GridFS / local storage.</p>
+        <input type="file" id="gridfsFileInput" accept="image/*,.pdf">
+        <div id="gridfsFileList" class="result-box">No files uploaded yet.</div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn-secondary" onclick="goToStep(2)">← Back: Step 2</button>
+        <button type="button" class="btn-primary" onclick="goToStep(4)">Next: Step 4 (AI &amp; Algorithms) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 4: MODULE 4 — AI FORM ANALYZER, REGRESSION, BFS/DFS/A* & CHATBOT
+         ========================================================================= -->
+    <section id="step-4" class="step-panel">
+      <div class="grid-2">
+        <!-- AI Form Analyzer & Chatbot -->
+        <div class="card">
+          <h2>AI Form Analyzer (Sentiment &amp; Rating)</h2>
+          <p class="card-sub">Predicts sentiment polarity &amp; 1–5 star rating from user feedback.</p>
+          <div class="form-group">
+            <label for="aiInputText">Enter Feedback Text</label>
+            <textarea id="aiInputText" rows="2" placeholder="e.g. The Hackathon was awesome and mentors were very helpful!"></textarea>
+          </div>
+          <button type="button" class="btn-primary" onclick="runAiAnalyzer()">Analyze Sentiment</button>
+          <div id="aiOutputBox" class="result-box">Waiting for input...</div>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:1.2rem 0;">
+
+          <h2>Linear Regression Satisfaction Model</h2>
+          <p class="card-sub">Predicts satisfaction score (1–10) from form features.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Team Size (1-4)</label>
+              <input type="number" id="regTeamSize" value="3" min="1" max="5">
+            </div>
+            <div class="form-group">
+              <label>Workshop Hours</label>
+              <input type="number" id="regHours" value="16" min="1" max="36">
+            </div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="runLinearRegression()">Predict Satisfaction Score</button>
+          <div id="regressionOutput" class="result-box">Predicted Score: 7.58 / 10.0 (R² = 0.9566)</div>
+        </div>
+
+        <!-- Campus Pathfinding (BFS, DFS, A*) -->
+        <div class="card">
+          <h2>Campus Venue Pathfinding (BFS, DFS, A*)</h2>
+          <p class="card-sub">Finds routes from Main Gate to TechFest venues.</p>
+          <div class="form-group">
+            <label for="targetVenue">Destination Venue</label>
+            <select id="targetVenue">
+              <option value="Incubation Center">Incubation Center</option>
+              <option value="Hackathon Arena">Hackathon Arena</option>
+              <option value="Robotics Lab">Robotics Lab</option>
+              <option value="Food Court">Food Court</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" onclick="runGraphSearch()">Run BFS, DFS &amp; A*</button>
+          <div id="graphOutput" class="result-box">Click above to compute traversal paths.</div>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn-secondary" onclick="goToStep(3)">← Back: Step 3</button>
+        <button type="button" class="btn-primary" onclick="goToStep(5)">Next: Step 5 (Analytics Dashboard) →</button>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         STEP 5: MODULE 5 — FORM-TO-INSIGHT ANALYTICS DASHBOARD
+         ========================================================================= -->
+    <section id="step-5" class="step-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Registrations</div>
+          <div class="kpi-val" id="kpiRegs">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Surveys Submitted</div>
+          <div class="kpi-val" id="kpiSurveys">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Rating</div>
+          <div class="kpi-val" id="kpiAvg">0.0 ★</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Files Uploaded</div>
+          <div class="kpi-val" id="kpiFiles">0</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Registrations by Event Track</h2>
+          <p class="card-sub">Live visualization from all submitted registrations.</p>
+          <canvas id="eventBarChart"></canvas>
+        </div>
+
+        <div class="card">
+          <h2>Feedback Sentiment Distribution</h2>
+          <p class="card-sub">Positive, Neutral &amp; Negative breakdown.</p>
+          <canvas id="sentimentPieChart"></canvas>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <button type="button" class="btn-secondary" onclick="goToStep(4)">← Back: Step 4</button>
+        <button type="button" class="btn-primary" onclick="seedDemoDataset()">⚡ Populate Sample Dataset</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="portal.js"></script>
 </body>
 
 </html>
