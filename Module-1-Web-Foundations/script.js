@@ -183,7 +183,9 @@ function initSurveyPage() {
 
     const entry = {
       id: Date.now(),
-      student: currentUser ? currentUser.fullName : "Guest",
+      fullName: currentUser ? currentUser.fullName : "Guest",
+      phone: currentUser ? currentUser.phone : "N/A",
+      college: currentUser ? currentUser.college : "N/A",
       email: currentUser ? currentUser.email : "anonymous",
       event: currentUser ? currentUser.event : "General",
       source: source.value,

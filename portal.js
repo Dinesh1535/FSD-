@@ -142,6 +142,7 @@ function initRegistration() {
     }
     list.unshift(student);
     saveList(STORAGE.STUDENTS, list);
+    localStorage.setItem('techfest_unified_current_student', JSON.stringify(student));
 
     // Also POST to Node/MongoDB backend if online
     if (backendOnline) {
@@ -203,11 +204,26 @@ function initSurvey() {
     document.getElementById('ratingErr').textContent = surveyRating ? '' : 'Select a star rating.';
     if (!src || !surveyRating) return;
 
+    let activeStudent = null;
+    try {
+      activeStudent = JSON.parse(localStorage.getItem('techfest_unified_current_student'));
+    } catch {}
+    if (!activeStudent) {
+      const allStudents = loadList(STORAGE.STUDENTS);
+      activeStudent = allStudents.length ? allStudents[0] : null;
+    }
+
     const comments = document.getElementById('surveyComments').value.trim();
     const sentiment = analyzeSentimentText(comments).label;
     const surveys = loadList(STORAGE.SURVEYS);
     surveys.unshift({
       id: Date.now(),
+      fullName: activeStudent ? activeStudent.fullName : 'Guest',
+      rollNo: activeStudent ? activeStudent.rollNo : 'N/A',
+      phone: activeStudent ? activeStudent.phone : 'N/A',
+      email: activeStudent ? activeStudent.email : 'N/A',
+      college: activeStudent ? activeStudent.college : 'N/A',
+      event: activeStudent ? activeStudent.event : 'General',
       source: src.value,
       rating: surveyRating,
       comments,
