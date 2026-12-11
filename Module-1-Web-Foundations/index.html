@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <div class="card">
+      <header class="card-header">
+        <div class="badge">TechFest 2026</div>
+        <h1>Student Registration</h1>
+        <p>Register for events and share your feedback in the survey.</p>
+      </header>
+
+      <nav class="nav-pills">
+        <a href="../index.html" class="pill">← Hub</a>
+        <a href="index.html" class="pill active">1. Registration Form</a>
+        <a href="survey.html" class="pill">2. Interactive Survey</a>
+      </nav>
+
+      <form id="regForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" autocomplete="name">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="student@college.edu" autocomplete="email">
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" inputmode="numeric">
+            <span class="error-msg"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="college">College Name</label>
+            <input type="text" id="college" name="college" placeholder="e.g. JNTUA College">
+            <span class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="event">Select Event</label>
+            <select id="event" name="event">
+              <option value="">-- Choose an event --</option>
+              <option value="Hackathon">Hackathon</option>
+              <option value="Robotics">Robotics</option>
+              <option value="Games">Games (BGMI / Chess)</option>
+              <option value="Dancing">Dancing</option>
+              <option value="Coding Quiz">Coding Quiz</option>
+            </select>
+            <span class="error-msg"></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password">
+            <button type="button" class="eye-btn" onclick="togglePwd('password', this)" aria-label="Toggle password">👁️</button>
+          </div>
+          <div class="meter-track">
+            <div class="meter-bar" id="strengthBar"></div>
+          </div>
+          <div class="meter-meta">
+            <span id="strengthText">Use 8+ chars with upper, lower, number &amp; symbol</span>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="pwd-wrap">
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+            <button type="button" class="eye-btn" onclick="togglePwd('confirmPassword', this)" aria-label="Toggle password">👁️</button>
+          </div>
+          <span class="error-msg"></span>
+        </div>
+
+        <button type="submit" class="btn-primary">Register &amp; Continue to Survey →</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

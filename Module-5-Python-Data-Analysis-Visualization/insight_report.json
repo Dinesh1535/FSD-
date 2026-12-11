@@ -1,0 +1,14 @@
+{
+  "totalSubmissions": 6,
+  "averageRating": 4.33,
+  "eventBreakdown": {
+    "Hackathon": 2,
+    "Robotics": 1,
+    "Games": 2,
+    "Dancing": 1
+  },
+  "sentimentBreakdown": {
+    "Positive": 5,
+    "Neutral": 1
+  }
+}

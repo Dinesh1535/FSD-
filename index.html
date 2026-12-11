@@ -4,98 +4,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechFest 2026 | Registration Form</title>
-  <link rel="stylesheet" href="style.css">
+  <title>TechFest 2026 | Full Stack Development MERN Modules Hub</title>
+  <link rel="stylesheet" href="Module-1-Web-Foundations/style.css">
 </head>
 
 <body>
   <div class="bg-glow"></div>
 
-  <main class="container">
+  <main class="container" style="max-width: 820px;">
     <div class="card">
       <header class="card-header">
-        <div class="badge">TechFest 2026</div>
-        <h1>Student Registration</h1>
-        <p>Register for events and share your feedback in the survey.</p>
+        <div class="badge">JNTUA 25D51107 • Full Stack Development Using MERN</div>
+        <h1>TechFest Registration &amp; Feedback Portal</h1>
+        <p>Organized module-wise across all 5 syllabus modules.</p>
       </header>
 
-      <nav class="nav-pills">
-        <a href="index.html" class="pill active">1. Registration Form</a>
-        <a href="survey.html" class="pill">2. Interactive Survey</a>
-      </nav>
-
-      <form id="regForm" novalidate>
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" name="fullName" placeholder="e.g. Aarav Sharma" autocomplete="name">
-          <span class="error-msg"></span>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="student@college.edu" autocomplete="email">
-            <span class="error-msg"></span>
+      <div style="display: grid; gap: 1rem;">
+        <div class="list-item">
+          <div>
+            <strong>Module 1 — Web Foundations (HTML, CSS, JS &amp; GitHub)</strong>
+            <p class="muted-text">Responsive Registration Form, Client-Side Validation, Password Strength &amp; Local JSON Survey.</p>
           </div>
-
-          <div class="form-group">
-            <label for="phone">Mobile Number</label>
-            <input type="tel" id="phone" name="phone" placeholder="10-digit number" maxlength="10" inputmode="numeric">
-            <span class="error-msg"></span>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="Module-1-Web-Foundations/index.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Registration</a>
+            <a href="Module-1-Web-Foundations/survey.html" class="btn-secondary" style="text-decoration: none; padding: 0.5rem 0.9rem;">Survey</a>
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="college">College Name</label>
-            <input type="text" id="college" name="college" placeholder="e.g. JNTUA College">
-            <span class="error-msg"></span>
+        <div class="list-item">
+          <div>
+            <strong>Module 2 — Node.js, Express, Angular &amp; MongoDB</strong>
+            <p class="muted-text">Angular Two-Way Binding, Express REST APIs, Contact Form, Feedback System, JWT &amp; CRUD Dashboard.</p>
           </div>
-
-          <div class="form-group">
-            <label for="event">Select Event</label>
-            <select id="event" name="event">
-              <option value="">-- Choose an event --</option>
-              <option value="Hackathon">Hackathon</option>
-              <option value="Robotics">Robotics</option>
-              <option value="Games">Games (BGMI / Chess)</option>
-              <option value="Dancing">Dancing</option>
-              <option value="Coding Quiz">Coding Quiz</option>
-            </select>
-            <span class="error-msg"></span>
-          </div>
+          <a href="Module-2-Node-Express-Angular-MongoDB/angular-portal.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Open Module 2</a>
         </div>
 
-        <div class="form-group">
-          <label for="password">Password</label>
-          <div class="pwd-wrap">
-            <input type="password" id="password" name="password" placeholder="Create a strong password" autocomplete="new-password">
-            <button type="button" class="eye-btn" onclick="togglePwd('password', this)" aria-label="Toggle password">👁️</button>
+        <div class="list-item">
+          <div>
+            <strong>Module 3 — React Framework &amp; Full-Stack Integration</strong>
+            <p class="muted-text">React Hooks &amp; Context API, Dynamic Feedback Fetch, MERN CRUD, and MongoDB GridFS File Upload.</p>
           </div>
-          <div class="meter-track">
-            <div class="meter-bar" id="strengthBar"></div>
-          </div>
-          <div class="meter-meta">
-            <span id="strengthText">Use 8+ chars with upper, lower, number &amp; symbol</span>
-          </div>
-          <span class="error-msg"></span>
+          <a href="Module-3-React-MERN-FullStack/index.html" class="btn-primary" style="text-decoration: none; padding: 0.5rem 0.9rem; font-size: 0.85rem;">Open Module 3</a>
         </div>
 
-        <div class="form-group">
-          <label for="confirmPassword">Confirm Password</label>
-          <div class="pwd-wrap">
-            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
-            <button type="button" class="eye-btn" onclick="togglePwd('confirmPassword', this)" aria-label="Toggle password">👁️</button>
+        <div class="list-item">
+          <div>
+            <strong>Module 4 — AI &amp; Advanced Algorithms (Python)</strong>
+            <p class="muted-text">BFS, DFS, A* Search, AI Form Analyzer, Linear Regression, and AI Chatbot Auto-Fill Assistant.</p>
           </div>
-          <span class="error-msg"></span>
+          <span class="event-tag">Module-4-AI-and-Advanced-Algorithms/</span>
         </div>
 
-        <button type="submit" class="btn-primary">Register &amp; Continue to Survey →</button>
-      </form>
+        <div class="list-item">
+          <div>
+            <strong>Module 5 — Python Graphs, Data Analysis &amp; Visualization</strong>
+            <p class="muted-text">PyMongo Analysis, Graph Traversal Paths, Streamlit Dashboard &amp; Form-to-Insight Pipeline.</p>
+          </div>
+          <span class="event-tag">Module-5-Python-Data-Analysis-Visualization/</span>
+        </div>
+      </div>
     </div>
   </main>
-
-  <script src="script.js"></script>
 </body>
 
 </html>
